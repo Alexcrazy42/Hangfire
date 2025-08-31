@@ -292,6 +292,11 @@ namespace Hangfire.Server
                     RemoveRecurringJob(connection, recurringJobId);
                     return;
                 }
+                
+                if (!recurringJob.Enabled)
+                {
+                    return;
+                }
 
                 ScheduleRecurringJob(context, connection, recurringJobId, recurringJob, now);
             }
